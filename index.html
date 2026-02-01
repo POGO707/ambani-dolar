@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billionaire Spending Simulator - Spend $250 Billion!</title>
+    <meta name="description" content="Pretend to spend a billionaire's fortune! Buy private jets, islands, rockets and more. How would you spend $250,000,000,000?">
+    <meta name="keywords" content="billionaire, money, spending, simulator, Elon Musk, Jeff Bezos, luxury, fun, game">
+    <meta property="og:title" content="Billionaire Spending Simulator">
+    <meta property="og:description" content="Spend $250 billion like a billionaire! Can you spend it all?">
+    <meta property="og:image" content="https://example.com/og-image.jpg">
+    <meta property="og:url" content="https://billionairespend.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body>
+    <!-- Top Banner Ad -->
+    <div class="ad-container top-banner">
+        <div class="ad-placeholder" id="top-banner-ad">
+            <!-- AdSense will fill this -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXX"
+                 data-ad-slot="1234567890"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <i class="fas fa-crown logo-icon"></i>
+                <h1 class="logo">BILLIONAIRE<span class="gold-text">SPENDING</span></h1>
+            </div>
+            
+            <div class="header-controls">
+                <div class="theme-toggle">
+                    <button id="theme-toggle" class="btn-icon" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <div class="sound-toggle">
+                    <button id="sound-toggle" class="btn-icon" title="Toggle sound">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+                <button id="share-btn" class="btn-share">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+                <button id="login-btn" class="btn-login">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Billionaire Selector -->
+    <section class="billionaire-selector">
+        <div class="container">
+            <h2><i class="fas fa-users"></i> CHOOSE YOUR BILLIONAIRE</h2>
+            <div class="billionaire-cards">
+                <div class="billionaire-card selected" data-billionaire="elon" data-balance="250000000000">
+                    <div class="billionaire-avatar">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Elon Musk</h3>
+                    <p class="billionaire-networth">$250B</p>
+                    <p class="billionaire-tag">Space & Tech</p>
+                </div>
+                <div class="billionaire-card" data-billionaire="jeff" data-balance="180000000000">
+                    <div class="billionaire-avatar">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>Jeff Bezos</h3>
+                    <p class="billionaire-networth">$180B</p>
+                    <p class="billionaire-tag">Retail & Space</p>
+                </div>
+                <div class="billionaire-card" data-billionaire="bill" data-balance="120000000000">
+                    <div class="billionaire-avatar">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Bill Gates</h3>
+                    <p class="billionaire-networth">$120B</p>
+                    <p class="billionaire-tag">Tech & Philanthropy</p>
+                </div>
+                <div class="billionaire-card" data-billionaire="random" data-balance="100000000000">
+                    <div class="billionaire-avatar">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3>Random Billionaire</h3>
+                    <p class="billionaire-networth">$100B</p>
+                    <p class="billionaire-tag">Surprise Mode</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Game Area -->
+    <main class="game-container">
+        <div class="container">
+            <div class="game-layout">
+                <!-- Left Panel: Balance & Stats -->
+                <div class="left-panel">
+                    <div class="balance-card">
+                        <div class="balance-header">
+                            <h2><i class="fas fa-wallet"></i> YOUR BALANCE</h2>
+                            <button id="reset-btn" class="btn-reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                        <div class="balance-amount" id="balance">
+                            $<span class="balance-number">250,000,000,000</span>
+                        </div>
+                        <div class="balance-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span id="spent-amount">$0</span> spent of <span id="total-amount">$250B</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-items">0</div>
+                                    <div class="stat-label">Items Bought</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-unique">0</div>
+                                    <div class="stat-label">Unique Items</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="completion">0%</div>
+                                    <div class="stat-label">Fortune Spent</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Banner Ad -->
+                    <div class="ad-container middle-banner">
+                        <div class="ad-placeholder" id="middle-banner-ad">
+                            <!-- AdSense will fill this -->
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXX"
+                                 data-ad-slot="2345678901"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+                    </div>
+
+                    <!-- Cart Summary -->
+                    <div class="cart-summary">
+                        <h3><i class="fas fa-receipt"></i> SHOPPING CART</h3>
+                        <div class="cart-items" id="cart-items">
+                            <div class="empty-cart">
+                                <i class="fas fa-shopping-basket"></i>
+                                <p>Your cart is empty</p>
+                                <p>Start buying items!</p>
+                            </div>
+                        </div>
+                        <div class="cart-total">
+                            <div class="total-label">Total Spent:</div>
+                            <div class="total-amount" id="cart-total">$0</div>
+                        </div>
+                        <button id="screenshot-btn" class="btn-screenshot">
+                            <i class="fas fa-camera"></i> Screenshot & Share
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center Panel: Items Grid -->
+                <div class="center-panel">
+                    <div class="items-header">
+                        <h2><i class="fas fa-store"></i> SPEND YOUR FORTUNE</h2>
+                        <div class="category-filter">
+                            <button class="category-btn active" data-category="all">All</button>
+                            <button class="category-btn" data-category="tech">Tech</button>
+                            <button class="category-btn" data-category="vehicles">Vehicles</button>
+                            <button class="category-btn" data-category="properties">Properties</button>
+                            <button class="category-btn" data-category="luxury">Luxury</button>
+                            <button class="category-btn" data-category="crazy">Crazy</button>
+                        </div>
+                    </div>
+                    
+                    <div class="items-grid" id="items-grid">
+                        <!-- Items will be dynamically generated here -->
+                    </div>
+                    
+                    <!-- Reaction Messages -->
+                    <div class="reaction-container">
+                        <div class="reaction-message" id="reaction-message">
+                            <div class="reaction-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="reaction-text">
+                                Start spending your $250 billion! What will you buy first?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Leaderboard & Challenges -->
+                <div class="right-panel">
+                    <!-- Daily Challenge -->
+                    <div class="challenge-card">
+                        <h3><i class="fas fa-calendar-star"></i> DAILY CHALLENGE</h3>
+                        <div class="challenge-content">
+                            <div class="challenge-title" id="challenge-title">
+                                Buy 10 Private Jets
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-bar">
+                                    <div class="challenge-fill" id="challenge-progress" style="width: 0%"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span id="challenge-current">0</span>/<span id="challenge-target">10</span>
+                                </div>
+                            </div>
+                            <div class="challenge-reward">
+                                Reward: <span class="reward-amount">+5,000,000,000</span>
+                            </div>
+                            <button id="claim-challenge" class="btn-claim" disabled>
+                                Claim Reward
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="leaderboard-card">
+                        <h3><i class="fas fa-trophy"></i> LEADERBOARD</h3>
+                        <div class="leaderboard-list">
+                            <div class="leaderboard-header">
+                                <div class="rank">Rank</div>
+                                <div class="player">Player</div>
+                                <div class="score">Spent</div>
+                            </div>
+                            <div class="leaderboard-content" id="leaderboard-content">
+                                <!-- Leaderboard entries will be loaded here -->
+                            </div>
+                        </div>
+                        <button id="refresh-leaderboard" class="btn-refresh">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- Sidebar Ad -->
+                    <div class="ad-container sidebar-ad">
+                        <div class="ad-placeholder" id="sidebar-ad">
+                            <!-- AdSense will fill this -->
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-XXXXXXXXXXXXXXX"
+                                 data-ad-slot="3456789012"
+                                 data-ad-format="rectangle"
+                                 data-full-width-responsive="true"></ins>
+                        </div>
+                    </div>
+
+                    <!-- Affiliate Products -->
+                    <div class="affiliate-card">
+                        <h3><i class="fas fa-gift"></i> REAL LUXURY FINDS</h3>
+                        <div class="affiliate-products">
+                            <a href="https://www.amazon.com/luxury-watches/s?k=luxury+watches" target="_blank" class="affiliate-item">
+                                <div class="affiliate-image">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <div class="affiliate-info">
+                                    <div class="affiliate-title">Luxury Watches</div>
+                                    <div class="affiliate-price">From $5,000</div>
+                                </div>
+                            </a>
+                            <a href="https://www.amazon.com/luxury-bags/s?k=designer+bags" target="_blank" class="affiliate-item">
+                                <div class="affiliate-image">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="affiliate-info">
+                                    <div class="affiliate-title">Designer Bags</div>
+                                    <div class="affiliate-price">From $2,000</div>
+                                </div>
+                            </a>
+                            <a href="https://www.amazon.com/luxury-electronics/s?k=premium+electronics" target="_blank" class="affiliate-item">
+                                <div class="affiliate-image">
+                                    <i class="fas fa-headphones"></i>
+                                </div>
+                                <div class="affiliate-info">
+                                    <div class="affiliate-title">Premium Electronics</div>
+                                    <div class="affiliate-price">From $1,000</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sticky Mobile Ad (Bottom) -->
+    <div class="ad-container sticky-bottom-ad">
+        <div class="ad-placeholder" id="sticky-bottom-ad">
+            <!-- AdSense will fill this -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXX"
+                 data-ad-slot="4567890123"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-crown"></i>
+                    <h3>BILLIONAIRE SPENDING SIMULATOR</h3>
+                    <p>Spend virtual billions for fun! Not affiliated with any real billionaires.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" id="privacy-link">Privacy Policy</a>
+                    <a href="#" id="terms-link">Terms of Service</a>
+                    <a href="#" id="contact-link">Contact</a>
+                    <a href="/admin/admin.html" target="_blank">Admin Panel</a>
+                </div>
+                <div class="footer-social">
+                    <p>Share with friends:</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook" id="share-facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter" id="share-twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon whatsapp" id="share-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram" id="share-instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Billionaire Spending Simulator. All rights reserved. | This is a parody simulation game for entertainment purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="share-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-share-alt"></i> Share Your Spending</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-preview" id="share-preview">
+                    <div class="preview-balance">
+                        <div class="preview-amount" id="preview-balance">$250,000,000,000</div>
+                        <div class="preview-label">Billionaire Fortune Spent</div>
+                    </div>
+                    <div class="preview-stats">
+                        <div class="preview-stat">
+                            <div class="preview-stat-value" id="preview-items">0</div>
+                            <div class="preview-stat-label">Items Bought</div>
+                        </div>
+                        <div class="preview-stat">
+                            <div class="preview-stat-value" id="preview-unique">0</div>
+                            <div class="preview-stat-label">Unique Items</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="share-options">
+                    <button class="share-option facebook" id="modal-share-fb">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                    <button class="share-option twitter" id="modal-share-tw">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </button>
+                    <button class="share-option whatsapp" id="modal-share-wa">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                    <button class="share-option copy" id="copy-link">
+                        <i class="fas fa-copy"></i> Copy Link
+                    </button>
+                </div>
+                <div class="share-text">
+                    <textarea id="share-text" readonly>I just spent $250 billion as a billionaire! Can you spend it all? Try it now!</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user"></i> Save Your Progress</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-options">
+                    <button class="login-option guest" id="continue-guest">
+                        <i class="fas fa-user-clock"></i> Continue as Guest
+                    </button>
+                    <div class="login-divider">
+                        <span>OR</span>
+                    </div>
+                    <button class="login-option google" id="google-login">
+                        <i class="fab fa-google"></i> Sign in with Google
+                    </button>
+                    <button class="login-option facebook" id="facebook-login">
+                        <i class="fab fa-facebook-f"></i> Sign in with Facebook
+                    </button>
+                </div>
+                <div class="login-benefits">
+                    <h4><i class="fas fa-star"></i> Benefits of signing in:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Save your progress across devices</li>
+                        <li><i class="fas fa-check"></i> Compete on the global leaderboard</li>
+                        <li><i class="fas fa-check"></i> Unlock special challenges</li>
+                        <li><i class="fas fa-check"></i> No ads for registered users</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="ad-modal">
+        <div class="modal-content ad-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-ad"></i> Watch Ad to Continue</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ad-countdown">
+                    <div class="countdown-circle">
+                        <div class="countdown-number" id="countdown">5</div>
+                    </div>
+                    <p>Ad will play in <span id="countdown-text">5</span> seconds...</p>
+                </div>
+                <div class="ad-video-placeholder">
+                    <div class="ad-video">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Your ad will play here</p>
+                    </div>
+                </div>
+                <div class="ad-actions">
+                    <button class="btn-skip" id="skip-ad">
+                        Skip Ad (Wait 5s)
+                    </button>
+                    <button class="btn-watch" id="watch-ad">
+                        <i class="fas fa-eye"></i> Watch Full Ad for Bonus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-message" id="toast-message">Item purchased successfully!</div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="purchase-sound" preload="auto">
+        <source src="sounds/purchase.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="cash-sound" preload="auto">
+        <source src="sounds/cash.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="error-sound" preload="auto">
+        <source src="sounds/error.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize AdSense ads
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html>
